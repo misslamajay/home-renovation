@@ -1,0 +1,1 @@
+(()=>{const base=new URL('.',document.currentScript.src),paths={"lighting-page":"resources/lighting-page.html","lighting-workspace":"resources/lighting-workspace.js","shoe-reference-original":"resources/shoe-reference-original.png"};window.ZhujiPrivate=Object.freeze({async url(name){if(!Object.hasOwn(paths,name))throw Error('资源不存在');return new URL(paths[name],base).href}})})();

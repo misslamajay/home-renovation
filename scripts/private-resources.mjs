@@ -5,11 +5,16 @@ import assert from 'node:assert/strict';
 
 const json=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 const mime=file=>({'.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'})[path.extname(file)]||'application/octet-stream';
-export async function buildPrivateResources(source,write,encrypt){
+export async function buildLinkedResources(source,write){
+  return buildPrivateResources(source,write,null,{linked:true});
+}
+
+export async function buildPrivateResources(source,write,encrypt,{linked=false}={}){
   const resources={};
   async function add(name,bytes,type){
-    const resource='vault/'+crypto.randomBytes(16).toString('hex')+'.bin';
-    await write(resource,encrypt(bytes,resource));
+    const extension=type.startsWith('text/html')?'html':type==='text/javascript'?'js':type==='image/png'?'png':'bin';
+    const resource=linked?'resources/'+name+'.'+extension:'vault/'+crypto.randomBytes(16).toString('hex')+'.bin';
+    await write(resource,linked?bytes:encrypt(bytes,resource));
     resources[name]={path:resource,mime:type,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};
   }
   const lighting=path.join(source,'designs/switch-panels');
@@ -45,14 +50,14 @@ export async function buildPrivateResources(source,write,encrypt){
   return resources;
 }
 
-export async function preparePublicDesigns(source,stage,previewFile,version='当前版'){
+export async function preparePublicDesigns(source,stage,previewFile,version='当前版',{preview=false}={}){
   const original='shoe-cabinet-reference.png';
   await fs.cp(path.join(source,'designs/aluminum'),path.join(stage,'aluminum/designs/aluminum'),{recursive:true,filter:file=>path.basename(file)!==original&&!path.basename(file).startsWith('.')});
   const shoe=path.join(stage,'aluminum/designs/aluminum/elevator-shoe-cabinet');
   for(const name of ['index.html','dimensions.html','storage-report.js','slot-fit.html','README.md']){
     const file=path.join(shoe,name);if(!await fs.access(file).then(()=>true).catch(()=>false))continue;
     let text=await fs.readFile(file,'utf8');
-    text=text.replaceAll('本地核定 · 前后槽内插板 · 尚未发布','发布版 '+version+' · 入槽尺寸核定示意')
+    if(!preview)text=text.replaceAll('本地核定 · 前后槽内插板 · 尚未发布','发布版 '+version+' · 入槽尺寸核定示意')
       .replace(/当前线上仍为v[\d.]+/g,'当前线上为'+version)
       .replace(/本地调整 · ([^<\n]+)/g,'发布版 '+version+' · $1')
       .replace(/当前(?:为)?本地调整 r(\d+)，尚未发布。/g,'当前为 '+version+' 发布方案（模型 r$1）。')

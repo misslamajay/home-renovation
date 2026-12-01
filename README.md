@@ -1,8 +1,8 @@
 # 住记 · 装修与铝型材设计
 
-完整住记默认使用管理员入口；另提供只包含铝型材设计的公开分享版。
+按用户2026-12-01的要求，v10.9.0完整住记使用链接直达、无需密码，并补齐西昊工学椅的已购质保换新服务；另保留只含铝型材设计的分享版。历史已发布版本保持原样。
 
-- [住记管理员完整预览](https://misslamajay.github.io/home-renovation/)
+- [完整住记（线上当前版本）](https://misslamajay.github.io/home-renovation/)
 - [铝型材公开分享](https://misslamajay.github.io/home-renovation/aluminum/)
 - [所有版本与下载](https://github.com/misslamajay/home-renovation/releases)
 - [住记 · 移动电视支架基础框架](https://misslamajay.github.io/home-renovation/aluminum/?space=aluminum&project=mobile-tv-stand&view=foundation)
@@ -12,6 +12,7 @@
 
 | 版本 | 内容 | 定位 |
 | --- | --- | --- |
+| v10.9.0 | 完整住记链接直达；西昊5年换新服务、20元E卡×10次补贴规则、6张详情原图；保留最新50项已完成进度 | `versions/v10.9.0/`、同名 Git 标签和 Release |
 | v10.8.0 | 同步当前采购台账、订单替换、赠品归属与待办进度；管理员加密资料及独立铝型材分享版 | `versions/v10.8.0/`、同名 Git 标签和 Release |
 | v10.7.1 | 修正三维图状态栏旧净深标注，加入可见文字回归检查；保留420/360总深与入槽核定 | `versions/v10.7.1/`、同名 Git 标签和 Release |
 | v10.7.0 | 鞋柜无背板、左总深420/右360、净深360/300、入槽参考截面376/316与交互SVG | `versions/v10.7.0/`、同名 Git 标签和 Release |
@@ -32,11 +33,11 @@
 
 ## 访问范围
 
-管理员输入口令后可查看全部居家空间、采购、待办、证据原图和铝型材设计。采购数据、原图及在线浏览器草稿使用 AES-256-GCM 加密，口令通过 PBKDF2-SHA-256 派生密钥，不发送到服务器，也不进入仓库。原图按需在浏览器中解密；锁定时移除完整页面、撤销原图临时地址并清除内存中的会话。
+新的完整入口打开即显示全部居家空间、采购、待办、规则、在用证据原图、全屋灯光及铝型材设计，不显示密码表单，也不依赖解锁会话。完整版本按链接开放查看，采购台账和在用原图随版本提供。编辑仍保存在各自浏览器，不自动修改其他访问者的内容或跨设备同步；发布前使用当次导出的最新台账，保留已完成进度。
 
-铝型材公开版只有设计导航、三维交互、尺寸说明和公开设计材料清单，不包含采购台账、完整原图、其他居家空间或管理员菜单。包括客厅镜柜方案二、福马轮电视基础框架及原V9、电梯鞋柜九层方案；鞋柜当前为无背板的红黄对开门方案，左下双凳并排落地和两个开放鞋格，转角纵隔板归右柜，保留横向侧挂“怪兽小屋”灯箱。入槽截面页以具体厂家数据作尺寸核定示意；主三维图仍保留18厚托梁层板对照。全屋灯光模块与完整参考原图在管理员解锁后通过临时资源载入。修改公开版网址参数不会获得管理员数据。公开版可以自由转发，无需 GitHub 账号。
+独立铝型材分享版只有设计导航、三维交互、尺寸说明和公开设计材料清单，不包含采购台账、在用原图或其他居家空间。包括客厅镜柜方案二、福马轮电视基础框架及原V9、电梯鞋柜九层方案；鞋柜当前为无背板的红黄对开门方案，左下双凳并排落地和两个开放鞋格，转角纵隔板归右柜，保留横向侧挂“怪兽小屋”灯箱。入槽截面页以具体厂家数据作尺寸核定示意；主三维图仍保留18厚托梁层板对照。全屋灯光和完整参考原图由完整住记提供，独立设计包继续隔离这些资源。两个入口都不需要 GitHub 账号。
 
-这是站点的口令访问分级，**不是 GitHub 仓库的按目录权限或个人账号系统**。持有管理员口令的人具有相同的完整访问权限，不能逐人撤权。更换口令需要重新加密发布；旧版本若继续在线，旧口令仍能解锁旧版本，已下载的副本也不能撤回。仓库保留公开状态，私密内容以密文存储。
+旧的v10.8.0及以前口令版本保留原加密机制和固定路径，不因新版本发布而覆盖。新完整版本不包含口令文件、历史草稿、已删除项目归档、台账备份或测试截图；完整版本的资料可由持有链接的人直接查看。
 
 ## 后续发布
 
@@ -44,23 +45,36 @@
 
 设计优化也需提供可交互的本地预览；未确定的占地或结构取舍以保留原方案的候选预览呈现，明确标注尺寸和影响，不自动发布。
 
-需要 Node.js、Git、GitHub CLI 和系统 `zip`。本机源台账和口令文件均在此公开仓库之外。
+需要 Node.js、Git、GitHub CLI 和系统 `zip`。本机源台账与历史口令文件仍放在此仓库之外；新完整版本的构建不读取或生成口令文件。
+
+先生成可反复覆盖的本地免密预览，不新增正式版本、标签，不改动线上入口：
 
 ```sh
-# 默认构建管理员完整版本，并同时生成铝型材公开版本。
-npm run release -- --version 10.8.1 --source ../住记/Web --credentials ../住记/私密发布/admin-access.json
-npm run release:check
-
-# 审核构建及差异后提交；不得提交口令或源台账。
-git add .
-git commit -m "Release v10.8.1"
-git tag -a v10.8.1 -m "住记 v10.8.1"
-git push origin HEAD:main
-git push origin v10.8.1
-gh release create v10.8.1 .artifacts/v10.8.1/*.zip --verify-tag --title "住记 v10.8.1" --notes-file release-notes/v10.8.1.md
+npm run release:preview -- --source ../住记/Web --source-data ../住记/私密发布/发布台账-20261201-v10.9.0.json
+npm run release:check -- --directory .artifacts/link-preview
+node scripts/preview.mjs --directory .artifacts/link-preview --port 4176
 ```
 
-每次应先补充 `CHANGELOG.md` 与对应 `release-notes/` 文档，并保持版本号递增。构建拒绝覆盖带 Git 标签的版本；`--rebuild` 仅用于尚未标记、尚未发布的本地构建。管理员口令沿用本机凭证文件，不同版本之间的在线加密草稿可继续读取。管理员编辑保存在自己的浏览器，不会自动修改仓库中的发布台账；更新发布数据前需把最新台账放回本机源文件，或向构建命令传入 `--source-data` 指定导出的台账。
+完整源页面仍在 `http://127.0.0.1:4173/`；构建后的免密预览在 `http://127.0.0.1:4176/home-renovation/`，可验证部署到子路径后的直接访问、原图、灯光和设计模块。
+
+```sh
+# 以下仅在用户确认本次版本可发布后执行；示例版本需高于当前正式版本。
+# 默认构建链接直达的完整住记，同时生成独立铝型材分享版。
+npm run release -- --version 10.9.0 --source ../住记/Web --source-data ../住记/私密发布/发布台账-20261201-v10.9.0.json
+npm run release:check
+
+# 审核构建及差异后提交；不得提交口令文件、备份或测试截图。
+git add .
+git commit -m "Release v10.9.0"
+git tag -a v10.9.0 -m "住记 v10.9.0"
+git push origin HEAD:main
+git push origin v10.9.0
+gh release create v10.9.0 .artifacts/v10.9.0/*.zip .artifacts/v10.9.0/SHA256SUMS-packages.txt --verify-tag --title "住记 v10.9.0" --notes-file release-notes/v10.9.0.md
+```
+
+每次应先补充 `CHANGELOG.md` 与对应 `release-notes/` 文档，并保持版本号递增。构建拒绝覆盖带 Git 标签的版本；`--rebuild` 仅用于尚未标记、尚未发布的本地构建，`--preview`只写被忽略的临时预览目录。新完整下载包名称为 `zhuji-vX.Y.Z-full.zip`，独立设计包为 `zhuji-vX.Y.Z-aluminum.zip`。完整免密版使用跨版本稳定的本机草稿键；旧加密浏览器草稿不会自动解密，首次切换须通过原版导出备份，再用`--source-data`构建，保留实际进度。本次使用最新导出的14笔商品采购、1项已购服务、69张在用原图和50项已完成待办。
+
+`--access passphrase`仅用于显式构建历史口令机制的兼容版本，才接受`--credentials`；默认链接版拒绝口令参数，防止混用。历史已发布目录不因默认访问方式改变而重写。
 
 ```sh
 npm run preview
@@ -68,13 +82,13 @@ npm run preview
 
 在 Chrome 中打开 `http://127.0.0.1:4175/home-renovation/` 查看完整发布预览。使用 HTTP(S) 地址，不能用 `file://` 打开。发布完成后提供完整线上预览地址，并在 Chrome 打开它。
 
-`npm run release:login-check` 使用 Playwright 检查慢速脚本、延迟配置和配置请求失败后的登录重试。本机预览需先启动；可用 `ZHUJI_DEPLOY_TEST_URL` 指向线上地址，`ZHUJI_CREDENTIALS_FILE` 指定仓库外的本机凭证文件。检查不输出口令，测试截图与报告仅保存在被忽略的 `.qa/` 中。
+`npm run release:login-check`仅用于历史口令版的兼容检查；新链接版通过`release:check`与Chrome首次打开检查验证。测试截图和报告保存在被忽略的`.qa/`中。
 
 ## 文件
 
-- `publishing/`：管理员解锁页、公开版及启动桥接模板。
-- `scripts/build-release.mjs`：版本构建、加密、双版本输出和下载包。
-- `scripts/check-release.mjs`：校验文件完整性和公开版内容隔离。
+- `publishing/`：独立设计版及历史口令版模板。
+- `scripts/build-release.mjs`：默认免密完整构建、独立设计版、本地预览与下载包；显式保留历史口令兼容构建。
+- `scripts/check-release.mjs`：校验文件完整性、免密访问所需资源及独立设计包内容隔离。
 - `versions/`：固定版本，每版自带 `release.json` 与 `SHA256SUMS`。
 - `tv-stand.html`、`materials.html`、`assets/`、`downloads/`：保留的电视架 V9 内容，旧版限制见 [原说明](./tv-stand-v9-readme.md)。
 

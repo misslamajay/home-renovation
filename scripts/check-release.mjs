@@ -6,12 +6,18 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { validateShoeFrame } from './check-shoe-frame.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const args=process.argv.slice(2),directoryIndex=args.indexOf('--directory');
 const index=JSON.parse(await fs.readFile(path.join(root,'releases.json'),'utf8'));
-const dir=path.join(root,'versions',index.latest);
+if(directoryIndex>=0&&!args[directoryIndex+1])throw Error('--directory 需要预览目录。');
+const dir=directoryIndex>=0?path.resolve(args[directoryIndex+1]):path.join(root,'versions',index.latest);
 const manifest=JSON.parse(await fs.readFile(path.join(dir,'release.json'),'utf8'));
+const linked=manifest.editions?.full?.access==='link';
+if(directoryIndex<0){
 const standalone=await fs.readFile(path.join(root,'shoe-cabinet/index.html'),'utf8');
 assert(standalone.includes('../versions/'+index.latest+'/aluminum/designs/aluminum/elevator-shoe-cabinet/index.html'),'Standalone shoe preview redirects to the current public model');
-assert.equal(manifest.defaultEdition,'admin');assert.equal(index.defaultEdition,'admin');
+assert.equal(index.defaultEdition,linked?'full':'admin');
+}
+assert.equal(manifest.defaultEdition,linked?'full':'admin');
 const lines=(await fs.readFile(path.join(dir,'SHA256SUMS'),'utf8')).trim().split('\n');
 for(const line of lines){const [hash,name]=line.split('  ');assert.equal(crypto.createHash('sha256').update(await fs.readFile(path.join(dir,name))).digest('hex'),hash,name+' checksum');}
 async function walk(directory){return (await Promise.all((await fs.readdir(directory,{withFileTypes:true})).map(e=>e.isDirectory()?walk(path.join(directory,e.name)):[path.join(directory,e.name)]))).flat();}
@@ -27,10 +33,32 @@ const publicHTML=await fs.readFile(path.join(dir,'aluminum/index.html'),'utf8');
 assert(!/全部设备|待办事项|导出备份|管理员/.test(publicHTML));
 const publicApp=await fs.readFile(path.join(dir,'aluminum/public-app.js'),'utf8');
 assert(!/api\/data|paidCents|orderNumber|ZhujiSession/.test(publicApp));
+if(linked){
+ const html=await fs.readFile(path.join(dir,'index.html'),'utf8');
+ assert(!/type="password"|unlock-form|access\.js|bridge\.js/.test(html),'Complete site opens without authentication');
+ const app=await fs.readFile(path.join(dir,'app.js'),'utf8');
+ assert(app.includes("fetch('./data/source.json',"),'Ledger uses a relative static URL');
+ assert(app.includes("const key='zhuji-full-link-v1';"),'Drafts use a stable key across linked versions');
+ assert(!/ZhujiSession|ZhujiStorage|ZhujiSource|ZhujiEvidence|\/api\/data/.test(app),'No password session or server API is needed');
+ assert(!files.some(f=>/\/(?:vault|admin)\//.test(f)),'No password-protected shell ships in the linked edition');
+ const ledger=JSON.parse(await fs.readFile(path.join(dir,'data/source.json'),'utf8'));
+ assert(Array.isArray(ledger.items)&&Array.isArray(ledger.spaces));
+ assert(!Object.hasOwn(ledger,'archivedItems'),'Deleted item archive is not published');
+ const evidence=JSON.parse(await fs.readFile(path.join(dir,'data/evidence.json'),'utf8'));
+ const referenced=new Set(ledger.items.flatMap(i=>(i.evidence||[]).map(e=>(e.imported?'imported/':'')+e.filename)));
+ assert.deepEqual(new Set(Object.keys(evidence)),referenced,'Every active original is included once');
+ for(const entry of Object.values(evidence)){
+  const file=path.resolve(dir,entry.path);assert(file.startsWith(path.join(dir,'evidence')+path.sep));
+  assert.equal(crypto.createHash('sha256').update(await fs.readFile(file)).digest('hex'),entry.sha256,'Original screenshot checksum');
+ }
+ for(const name of ['lighting-page.html','lighting-workspace.js','shoe-reference-original.png'])await fs.access(path.join(dir,'resources',name));
+ assert((await fs.readFile(path.join(dir,'complete-resources.js'),'utf8')).includes('window.ZhujiPrivate=Object.freeze'));
+}else{
 const adminApp=await fs.readFile(path.join(dir,'admin/app.js'),'utf8');
 assert(adminApp.includes("window.ZhujiPrivate.url('lighting-workspace')"),'Lighting is decrypted after administrator unlock');
 assert(!/localStorage\.(getItem|setItem)/.test(adminApp));
 assert(adminApp.includes('window.ZhujiSource()'));assert(adminApp.includes('await window.ZhujiEvidence.prepare'));
+}
 const model=await fs.readFile(path.join(dir,'aluminum/designs/aluminum/living-mirror-cabinet/option-two.html'),'utf8');
 new vm.Script(model.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);
 assert(model.includes('displayNetHeight:400'));
@@ -56,6 +84,6 @@ for(const depth of [800,1000]){
   const s=stability(frame);assert.equal(s.factor>1.5,depth===1000);
 }
 assert(manifest.projects.some(p=>p.id==='elevator-shoe-cabinet'));
-const shoeFrame=await validateShoeFrame(dir);
+const shoeFrame=await validateShoeFrame(dir,{preview:manifest.preview===true});
 assert.equal(manifest.projects.find(p=>p.id==='elevator-shoe-cabinet').revision,shoeFrame.layoutRevision??1,'Published catalog matches shoe model');
-console.log(JSON.stringify({version:index.latest,verifiedFiles:lines.length,publicFiles:publicFiles.length,defaultEdition:'admin',privateData:'encrypted',shoeFrame,checks:'passed'}));
+console.log(JSON.stringify({version:manifest.version,preview:manifest.preview===true,verifiedFiles:lines.length,publicFiles:publicFiles.length,defaultEdition:manifest.defaultEdition,dataAccess:linked?'link':'encrypted',shoeFrame,checks:'passed'}));

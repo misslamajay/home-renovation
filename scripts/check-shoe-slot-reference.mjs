@@ -3,7 +3,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 
-export async function validateShoeSlotReference(directory){
+export async function validateShoeSlotReference(directory,{preview=false}={}){
   const root=path.join(directory,'aluminum/designs/aluminum/elevator-shoe-cabinet');
   const {model,stoolBay,shoeZone,storageParts,storageEnclosure,storageEnclosureParts}=await import(pathToFileURL(path.join(root,'storage-geometry.js')).href);
   const {slotReference,slotFit}=await import(pathToFileURL(path.join(root,'slot-profile.js')).href);
@@ -67,8 +67,11 @@ for(const a of [0,15,45,90])for(const b of [0,15,45,90])for(const c of [0,15,45,
   doors.forEach((p,i)=>{structure.forEach(q=>clear(p,q));doors.slice(i+1).filter(q=>q.group!==p.group).forEach(q=>clear(p,q));});
 }
   const html=await fs.readFile(path.join(root,'index.html'),'utf8'),slot=await fs.readFile(path.join(root,'slot-fit.html'),'utf8'),readme=await fs.readFile(path.join(root,'README.md'),'utf8');
-  for(const text of [html,slot,readme])assert(!/尚未发布|仅更新本地住记|本地调整|本地核定/.test(text),'Local-only publishing labels must be cleared');
-  assert(slot.includes('入槽尺寸核定示意'));assert(slot.includes('18厚托梁层板保留作对照'));assert(readme.includes('当前线上为v'));
+  // A preview retains local labels; a formal release still requires published labels.
+  if(!preview){
+    for(const text of [html,slot,readme])assert(!/尚未发布|仅更新本地住记|本地调整|本地核定/.test(text),'Local-only publishing labels must be cleared');
+    assert(slot.includes('入槽尺寸核定示意'));assert(slot.includes('18厚托梁层板保留作对照'));assert(readme.includes('当前线上为v'));
+  }
   return {members:model.members.length,posts:model.posts.length,footprintAreaMm2:Math.abs(model.footprint.reduce((s,p,i)=>{const q=model.footprint[(i+1)%model.footprint.length];return s+p[0]*q[1]-q[0]*p[1];},0))/2,topReserve:model.leftStorage.reserveHeight,layoutRevision:model.revision,assemblyMembers:model.members.length,profileCount:137,partition:{owner:model.divider.owner,panels:panels.length,coverageCells,fullInterfaceArea:2350*420},leftShelfHeights:model.leftStorage.layers.map(l=>l.netHeight),rightShelfHeights:model.rightStorage.layers.map(l=>l.netHeight),leftTopRemainder:198,rightTopRemainder:328,shelfHeights:[350,150,180],drawerNetHeights:[],stoolClear:[990,360,350],leftDepth:420,rightDepth:360,leftClearDepth:360,rightClearDepth:300,backPanels:0,slotReference:{model:slotReference.model,slotWidth:8,slotDepth:9,panelThickness:5,leftPanelDepth:376,rightPanelDepth:316,status:'reference-only'},poses,overlaps:0};
 }
 

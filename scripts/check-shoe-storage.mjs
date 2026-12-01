@@ -12,10 +12,10 @@ function overlap(a,b){
   return true;
 }
 
-export async function validateShoeStorage(directory){
+export async function validateShoeStorage(directory,options={}){
   const root=path.join(directory,'aluminum/designs/aluminum/elevator-shoe-cabinet');
   const {model,stoolBay,shoeZone,storageParts,storageEnclosureParts}=await import(pathToFileURL(path.join(root,'storage-geometry.js')).href);
-  if(model.revision>=29)return validateShoeSlotReference(directory);
+  if(model.revision>=29)return validateShoeSlotReference(directory,options);
   if(model.revision>=28)return validateShoePartition(directory);
   assert.equal(model.revision,22);assert.equal(model.members.length,117);
   assert.equal(new Set(model.members.map(p=>p.id)).size,117);

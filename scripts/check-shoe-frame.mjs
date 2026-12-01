@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {validateShoeStorage} from './check-shoe-storage.mjs';
-export async function validateShoeFrame(versionDirectory) {
+export async function validateShoeFrame(versionDirectory,options={}) {
   const file=path.join(versionDirectory,'aluminum/designs/aluminum/elevator-shoe-cabinet/geometry.js');
   const {model,dimensions:d,members,footprint,posts,edges}=await import(pathToFileURL(file).href);
   assert([1,2].includes(model.revision));assert.equal(d.left,1380);assert.equal(d.right,1350);assert.equal(d.depth,400);assert.equal(d.height,2350);assert.equal(d.section,30);
@@ -63,7 +63,7 @@ export async function validateShoeFrame(versionDirectory) {
     Object.assign(result,{layoutRevision:layout.revision,assemblyMembers:layout.members.length,shelfHeights:expected,topReserve:300,drawerNetHeights:[168,160],lightbox:layout.lightbox.text});
   }
   if(await fs.access(path.join(path.dirname(file),'storage-geometry.js')).then(()=>true).catch(()=>false)){
-    const baseline=result.layoutRevision;Object.assign(result,await validateShoeStorage(versionDirectory),{baselineLayoutRevision:baseline});
+    const baseline=result.layoutRevision;Object.assign(result,await validateShoeStorage(versionDirectory,options),{baselineLayoutRevision:baseline});
   }
   return result;
 }
