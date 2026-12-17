@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电梯鞋柜 · 齐平内嵌预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#213533;font:14px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1340px;margin:auto;padding:clamp(10px,2vw,26px)}[hidden]{display:none!important}header,nav,.line{display:flex;gap:8px;align-items:center;justify-content:space-between}header{flex-wrap:wrap;margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:.03em}h2{font-size:16px}small,p,#hint{font-size:13px;color:#627370}button,input,select{font:inherit;color:inherit}button,select{background:white;border:1px solid #dce3e1;border-radius:8px;cursor:pointer;padding:7px 12px;white-space:nowrap}button:hover{border-color:#278276}button:disabled{opacity:.35;cursor:default}button.on{background:#12685c;color:white;border-color:#12685c}nav{gap:5px;justify-content:flex-start;flex-wrap:wrap}.tabs{background:#eff3f2;padding:4px;border-radius:11px}.tabs button{border:none;background:none;padding:7px 16px}.tabs button.on{background:#fff;color:#12685c;box-shadow:0 1px 4px #142e2920;font-weight:650}
+article{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:16px}section,aside{border-radius:16px;border:1px solid #e0e6e4;min-width:0}section{display:flex;flex-direction:column;background:radial-gradient(ellipse,#fff,#f4f5f1);padding:15px}section nav{justify-content:center}section button{font-size:13px}#orbit,#plot{height:clamp(420px,calc(100dvh - 235px),750px);flex:1 0 auto;min-width:0}#orbit{touch-action:none;cursor:grab;user-select:none}#orbit:active{cursor:grabbing}canvas,svg{width:100%;height:100%;display:block;pointer-events:none}#plot{min-height:370px;position:relative}#plot svg{position:absolute;inset:0}#tools button{padding:5px 11px}#tools{justify-content:flex-end}#hint{margin-right:auto}aside{padding:20px}aside nav{flex-wrap:nowrap}aside nav button{flex:1;padding:7px 4px;font-size:13px}hr{border:0;border-top:1px solid #e4eae8;margin:18px 0}input[type=range]{width:100%;margin:14px 0;accent-color:#12685c}output{font-weight:600;color:#12685c}.row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #edf0ef}.row span{margin-left:auto;color:#6b7e79;font-size:13px}.row button{font-size:13px;padding:5px 11px}.row .look{border:none;padding-left:0;font-size:14px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.text{padding:3px;border:0;color:#12685c;font-size:13px}.note{margin-top:12px;font-size:12px}#zonesSelect{margin:12px 0;display:grid;grid-template-columns:repeat(5,1fr)}#zonesSelect button{padding:7px 0}select{width:100%;margin:7px 0 10px}#heightRead{display:flex;align-items:center;gap:6px}#heightInput{width:85px;border:1px solid #cddbd6;border-radius:7px;font-weight:600;font-size:18px;padding:5px;text-align:center}#clearance{display:grid;grid-template-columns:1fr 1fr;background:#f0f6f4;border-radius:10px;padding:12px;margin-top:14px;text-align:center;color:#536c67;font-size:13px}#clearance strong{display:block;font-size:21px;color:#19473e}#clearance div+div{border-left:1px solid #d3e0db}.compact{font-size:12px;color:#687c76}.foot{margin-top:20px}details{border-bottom:1px solid #e1e7e4;padding:14px 4px}summary{cursor:pointer;font-weight:600}details p,details nav{margin:12px 0}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:8px;border-bottom:1px solid #e6edeb}th{background:#f3f6f5}#map,#sheets{overflow:auto}#map svg{min-width:620px;height:auto;max-width:780px;margin:auto}#planUI .line{padding:12px 0;border-bottom:1px solid #edf0ef}#planUI button{margin-top:18px;width:100%}
+@media(max-width:850px){article{grid-template-columns:1fr}section{padding:10px}#orbit,#plot{height:clamp(300px,46dvh,490px)}aside{padding:16px}#hint{font-size:11px}header{margin-bottom:12px}.tabs{width:100%;flex-wrap:nowrap}.tabs button{flex:1;padding:7px 3px}#tools button{padding:5px 9px}section nav button{padding:6px 9px}h1{font-size:19px}.foot{margin-top:8px}article{gap:10px}section:has(+aside #rackUI:not([hidden])) #orbit{height:36dvh;min-height:240px}}
+</style>
+<script>if(self!==parent)document.documentElement.classList.add('embed')</script><style>.embed h1{display:none}.embed main{padding:6px}.embed header small{font-size:14px;color:#233f3c}#wings button{flex:1}#leftWing.on{background:#186aab;border-color:#186aab}#rightWing.on{background:#bd483e;border-color:#bd483e}#wings[hidden]{display:none}</style><main><header><div><h1>转角门 · 齐平内嵌</h1><small>左 1415 × 400　右 1375 × 280　高 2350 mm</small></div>
+<nav class="tabs"><button id="preview">柜门预览</button><button id="rack">层板调整</button><button id="hats">帽巾柜</button><button id="hair">发饰柜</button><button id="topview">俯视尺寸</button></nav></header>
+<article><section>
+<nav id="outside"><button id="dust">防尘顶板</button><button id="flush">顶框视角</button><button id="iso">转角全景</button><button id="liftView">电梯视角</button></nav>
+<nav id="inside" hidden><button id="shelfView">柜内全景</button><button id="hook">托钩特写</button><button id="supports">背面立柱</button></nav>
+<div id="orbit" tabindex="0" aria-label="拖动或按方向键旋转鞋柜"></div><div id="plot" hidden></div>
+<nav id="tools"><span id="hint">拖动旋转 · 滚轮缩放</span><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="home">复位</button></nav></section>
+<aside><div id="hatUI" hidden>
+<h2 id="rodTitle">① 左端红柜 · 帽子与围巾</h2>
+<p id="rodSize">总深 250 mm，关门净深约 216 mm。光轴居中，距门外侧 125 mm。</p>
+<nav><button id="filled">查看空架</button><button id="hatDoor">关上红门</button></nav>
+<hr><div class="line"><h2>光轴调整</h2><button class="text" id="rodReset">恢复默认</button></div>
+<select id="rodSelect" aria-label="选择光轴"></select>
+<nav><button id="rodAdd">＋ 添加光轴</button><button id="rodRemove">移除选中轴</button></nav>
+<div id="rodControls">
+<label for="rodType">挂放方式</label><select id="rodType"><option value="hat">挂帽 · 4 个夹子</option><option value="scarf">围巾 · 直接搭挂</option></select>
+<div class="line"><label for="rodZ">轴心距地</label><div><input type="number" id="rodZ" step="25" style="width:85px"> mm</div></div>
+<input type="range" id="rodRange" aria-label="光轴高度">
+<div class="line"><button id="rodDown">− 25</button><span id="rodLimits" class="compact"></span><button id="rodUp">＋ 25</button></div>
+</div><p id="rodNote" class="note"></p><p class="note" id="rodCount"></p>
+<button id="hatBack">返回整柜</button></div><div id="doorUI"><div class="line"><h2>柜门开合</h2><button class="text" id="resetDoors">全部关门</button></div>
+<div id="single"></div><br><div class="line"><b><i class="dot" style="background:#ffcf08"></i>③ 转角双门</b><output id="angles"></output></div>
+<input id="angle" aria-label="转角双门开合" type="range" min="0" max="360" value="0">
+<nav><button data-v="0">关闭</button><button data-v="180">开左门</button><button data-v="360">双门贴平</button></nav>
+<p class="note">③ 顶底梁、前柱与门框外表面齐平。左门宽 316 mm，右门宽 366 mm，门高 2266 mm，左右各留 2 mm，上下各留 3 mm。</p><p class="note">为避免相撞，转角门先左后右开启，与两侧直柜交替使用。</p><p class="note"><a href="https://misslamajay.github.io/home-renovation/versions/v10.10.2/shoe-cabinet/" target="_blank">查看原框架 ↗</a></p></div>
+<div id="rackUI" hidden>
+<div class="line"><h2>活动层板</h2><button id="restore" class="text">恢复本柜默认</button></div>
+<nav id="zonesSelect"></nav><button id="modeSwitch" hidden>调整光轴</button>
+<div id="blueUI" hidden><div class="line"><b>四合一叠凳 · 45 码鞋</b><button class="text" id="blueToggle">隐藏收纳示例</button></div><p class="note" id="blueInfo"></p></div>
+<label for="levelSelect" id="levelLabel"></label><select id="levelSelect"></select>
+<nav><button id="more">＋ 添加一层</button><button id="less">移除选中层</button></nav><hr>
+<button id="convertBoard" class="text" hidden></button><div id="levelControls"><div class="line"><label for="heightInput">板底距地</label><div id="heightRead"><input type="number" id="heightInput" step="25"> mm</div></div>
+<input type="range" id="heightRange" aria-label="层板高度">
+<div class="line"><button id="lower">− 25</button><span class="compact" id="limits"></span><button id="higher">＋ 25</button></div>
+<div id="clearance"></div></div>
+<p id="rackNote" class="note"></p><p class="note" id="saveState"></p></div>
+<div id="planUI" hidden><h2>沿墙分段 <small>mm</small></h2>
+<div class="line">① 左端柜<b>250</b></div><div class="line">② 左直柜<b>535</b></div><div class="line">③ 转角柜<b>左 630 · 右 800</b></div><div class="line">④ 右直柜<b>375</b></div><div class="line">⑤ 右端柜<b>200</b></div>
+<p class="note">转角两边各自包含墙角。虚线为门扇轨迹，橙色标记为新增层板立柱。</p><button id="planfile">下载俯视图 SVG</button></div></aside></article>
+<div class="foot"><h2>尺寸与用料 <small>mm</small></h2></div>
+
+<details><summary>尺寸与开启范围 · mm</summary>
+<p id="envelope"></p><div style="overflow:auto"><table><thead><tr><th>分区</th><th>沿墙宽 × 深</th><th>梁内净宽 × 净深</th><th>中层板分区尺寸</th><th>柱间开口宽</th></tr></thead><tbody id="dims"></tbody></table></div>
+<p>①②④⑤ 每扇门内嵌，框厚 20、高 2266，立柱间宽度左右各留 2，门底距底板面、门顶距顶梁各 3。①⑤ 从外端取物，正对门看，柱间开口分别为 400 − 60、280 − 60。表中梁内尺寸按原沿墙方向计，⑤ 固定外深 200，门框内面 Y1355 至隔板内面 Y1195 净深 160（扣门框 20、隔板 8、背侧退距 12），两侧立柱间沿深净距 140。②④ 中层前梁内退 24，梁内净深为外深 − 60 − 24。90° 时门框仍占柱间 27（轴偏 1 ＋ 6 ＋ 框厚 20），有效开口见下文。无背板及托盘，拼缝暂取 0。</p>
+<p>①②④⑤ 底板宽取原沿墙柱间距减 2，深取外深减 2，②④ 中层板再缩深 24。①⑤ 的底板在固定板侧各缩短 4，板边距端门内面 11。柜门转轴距柜面 6，轴筒直径 10，闭门局部外伸 11。五柜含端部合页闭合外廓 1426 × 1386 × 2350。柜门按 90° 演示，外伸从对应柜面或端面量。<span id="extra"></span>两端须核对现场通道，开门角和安装间隙待核定。</p>
+<p>⑤ 发饰柜 · 5P5、5P6 为 30 × 30 × 2290 立柱，轴线 X1150、1400，Y1275。底板 274 × 138，两端开 32 宽避让口。无中梁和层板托，净高 2320 − 48 = 2272。光轴外露 220 − 2 × 14 = 192，含入座长度待核。隔板偏置 6，需另配偏置固定件。</p><p>① 两根光轴立柱 1P5、1P6 的轴线距门面 125 mm，通长 2290 mm。柜内通高 2272 mm，无中梁、中层板和层板托条。Ø12 光轴外露 312 mm，下料需另计入座深度。底板两端居中开宽 32 mm 的避让口，门侧与隔板侧保留板面。光轴及轴座规格为示意，需按实物复核。</p>
+<p>③ 转角柜沿两面墙各增设一根 30 × 30 通长立柱，底梁顶至顶梁底长 2290。3P6 轴线距左端 1180，3P7 轴线距上端 355。两根靠墙中梁在立柱处分段，层板与柱内侧留 1 mm。层板托件、槽口及连接方式待核定。</p>
+<p>③ 转角两翼连通，左翼总宽 630 含墙角，右翼从 Y400 起算。顶底前梁及前柱与门框外表面齐平，只有前中梁内退 24。中梁处两翼净深为 400／280 − 24 − 60。板面从后梁内边退 1 延伸至前梁外边退 1，固定中层板仅在 L 形内角处交接。左开口按 350 − 30，右开口按右门区减 30，均量至内角。铰链固定在③自身的两根前柱，装配时需连接相邻柜架。②与③、③与④之间不设竖隔板，保留两侧立柱、调节条及托钩。①与⑤的内侧隔板保留。</p>
+<p>总高 2350，②至④ 上下梁各 30，梁间 2290。底板和中层板暂用 18 厚，板面标高 48、1199。量至上方梁底，下层净高 1151 − 48 = 1103，上层净高 2320 − 1199 = 1121。无柱角的承重与托梁连接待核定。</p>
+<p>③ 门框宽左 316、右 <span id="leaf"></span>，高 2266、厚 20，左右各留 2，门底距底板顶面、门顶距顶梁底面各 3。贴平后左门端距②左端 249，右门端距④末端尚余 39。</p>
+<p>外置明铰链示意，轴心在 2 mm 门缝中线，向柜前偏 6，轴筒直径 10，叶片厚 3。闭门含轴筒局部外伸 11，距墙左 411、右 291。180° 时门框外伸 32，距墙左 432、右 312。<span id="sweep"></span></p>
+<p>每扇暂画 3 处铰链，转角门翻平与相邻轴筒仅余约 1 mm，位置和数量仅示意。30 主架与 20 门框的槽距、实际开启角、承重、限位、安装公差及紧固方式待核定。未计拉手，贴平侧需避免凸出五金。</p>
+</details><details><summary>亚克力板 · 可见尺寸（mm）</summary>
+<p>门板暂按 4 mm 不透明亚克力居中嵌入 20 × 20 银色门框，正反面各退 8 mm。可见宽、高各扣两根 20 mm 边框，门框外廓、开角与五金位置不变。把手图案位于③双门内角，左红右黑。图案为平面示意，未计实体拉手外伸。</p>
+<h2>透明防尘顶板 · 5 块</h2>
+<p>透明亚克力暂按 4 mm 厚，嵌在 30 mm 顶梁的内侧槽中，板面低于顶框 13 mm。转角为一块 L 形板。下表按俯视图列出净开口，未计入槽量及装配间隙。</p>
+<table><thead><tr><th>位置</th><th>净开口 X × Y（mm）</th><th>形状</th></tr></thead><tbody id="covers"></tbody></table>
+<h2>门板与封板</h2><div id="sheets"></div><p id="faces"></p><p>此处只列框内可见面。实际板材尺寸需根据实物槽深、压条、热胀余量和装配间隙另算。通高板的刚度、重量、合页承载及是否增设横撑待核定。</p></details><details><summary>层板与托钩 · <span id="rackCount"></span></summary>
+<p>②至④ 每根 30 方主立柱选一条向内的竖槽，固定中梁上下各一段。下段标高 75–1125，上段 1225–2300，示意长度各 1050、1075 mm。调节条按宽 7.2、嵌入深 3.8、孔距 25 模拟。固定底板、中梁和中层板保留，活动板厚 18。门框、横梁不装调节条。</p>
+<p>②③④靠门立柱的槽口朝柜内深处，部分托片需侧偏 26 mm 避让门和立柱。③ 左右活动板均伸至墙角，交叠区 224 × 344 mm，同侧板底间距至少 100 mm，交叠处两侧板底间距暂按至少 50 mm。3P3、3P6、3P7 分高度共用，内角无前柱。槽口、孔距、锁固方式、偏置托片、装入路径及承重均待实物核定，不作下料依据。</p>
+<p>左柜到转角左翼、右柜到转角右翼可用整板，叠凳旁可单独加 568 × 344 mm 转角小板，每块配 5 个托钩，立柱处开缺口，沿墙角错层。左板外廓 1103 × 374，穿柱段净深 338。右板外廓 1113 × 254，穿柱段净深 218。立柱旁预留 1 mm。加工前需复核装入路径、开槽和承重。</p>
+<div style="overflow:auto"><p id="rackSizes"></p><table id="rackTable"></table></div><nav><button id="partsCSV">下载调节条与层板托清单</button></nav></details><details><summary>型材编号图与逐根清单 · <span id="count"></span></summary>
+<p>原点为①左后角，X 向右、Y 向下、Z 自地面向上。坐标取闭门时型材最小角。所有长度均为模型几何值。槽宽、壁厚、孔位、切角、连接件、加工余量和无柱转角承重待核定，不能直接下料。</p>
+<nav><button id="mapfile">下载编号 SVG</button><button id="csv">下载逐根 CSV</button></nav><p>编号首位对应柜号，P 为立柱，B、M、T 分别为底、中、顶梁，D 为分柜门，L、R 为③左右门。图中各层分开绘制。</p><div id="map"></div><p id="groups"></p><div style="overflow:auto"><table id="list"></table></div></details></main><script type="module" src="zones.js"></script></html>
